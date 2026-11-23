@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-vnet"
+version = "0.1.0"
+description = "High-performance packet-processing library: TCP/UDP coalescing, segmentation, and flow management."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "python-vnet" }]
+keywords = ["networking", "packets", "tcp", "udp", "gso", "performance"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Topic :: System :: Networking",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+bench = ["numpy"]
+
+[tool.setuptools]
+packages = ["vnet"]
+
+[tool.setuptools.ext-modules]
+# C extension defined via setup.py for finer control over sources
