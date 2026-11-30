@@ -1,0 +1,12 @@
+# Build artifacts
+build/
+dist/
+*.so
+*.o
+*.pyd
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/

@@ -1,28 +1,18 @@
 """python-vnet: high-performance packet-processing library.
 
 Public API:
-    coalesce_tcp(packets) -> bytes
-    coalesce_udp(packets) -> bytes
-    segment_tcp(buffer)   -> list[bytes]
-    segment_udp(buffer)   -> list[bytes]
-    FlowManager           -> stateful TCP/UDP flow management
+    TXHelper(sock)                       -> non-blocking frame transmitter
+    RXHelper(sock, output, framing=True) -> non-blocking frame receiver
+
+Both classes are implemented in the ``vnet._core`` C extension.
 """
 
 from . import _core
-from ._core import (
-    FlowManager,
-    coalesce_tcp,
-    coalesce_udp,
-    segment_tcp,
-    segment_udp,
-)
+from ._core import RXHelper, TXHelper
 
 __all__ = [
-    "FlowManager",
-    "coalesce_tcp",
-    "coalesce_udp",
-    "segment_tcp",
-    "segment_udp",
+    "TXHelper",
+    "RXHelper",
 ]
 
 __version__ = "0.1.0"

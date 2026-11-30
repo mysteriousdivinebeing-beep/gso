@@ -25,5 +25,5 @@ bench = ["numpy"]
 [tool.setuptools]
 packages = ["vnet"]
 
-[tool.setuptools.ext-modules]
-# C extension defined via setup.py for finer control over sources
+# The C extension (vnet._core) is defined in setup.py for finer control
+# over its source files and compiler flags.
